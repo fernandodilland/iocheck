@@ -5,7 +5,7 @@ use crate::plan::{Plan, Random, bytes, plans};
 use crate::report::{Kind, Problem, Report};
 use crate::task::{Idle, Step, call};
 use std::io::{Error, Result as IoResult};
-use std::pin::Pin;
+use std::pin::{Pin, pin};
 use tokio::io::{AsyncRead, ReadBuf};
 
 /// What the buffer has before each call.
@@ -24,7 +24,7 @@ pub(crate) fn check<R: AsyncRead>(
             return;
         }
         let (inner, remote) = connection(&plan, input);
-        let mut reader = Box::pin(make(inner));
+        let mut reader = pin!(make(inner));
         let mut run = Reading::new(&plan, remote);
         if let Err(problem) = run.read(reader.as_mut(), expected) {
             let plan = plan.describe("the connection gives", "the caller asks for");
@@ -51,7 +51,7 @@ pub(crate) fn check_cut<R: AsyncRead>(
         }
         let plan = Plan::smooth(cut);
         let (inner, remote) = connection(&plan, &input[..cut]);
-        let mut reader = Box::pin(make(inner));
+        let mut reader = pin!(make(inner));
         let mut run = Reading::new(&plan, remote);
         let result = loop {
             match run.next(reader.as_mut()) {
@@ -82,7 +82,7 @@ pub(crate) fn collect<R: AsyncRead>(
 ) -> Vec<u8> {
     let plan = Plan::smooth(input.len());
     let (inner, remote) = connection(&plan, input);
-    let mut reader = Box::pin(make(inner));
+    let mut reader = pin!(make(inner));
     let mut run = Reading::new(&plan, remote);
     while run.data.len() <= most {
         let Ok(Next::Some | Next::Nothing) = run.next(reader.as_mut()) else {

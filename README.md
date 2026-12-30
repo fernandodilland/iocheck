@@ -76,7 +76,7 @@ without this library:
 
 | Crate | What happens |
 |---|---|
-| `async-compression` 0.4.56 | `poll_flush` of the `ZstdDecoder` that writes fails if it is called many times without new bytes, as with a slow connection ([there is a fix](https://github.com/Nullus157/async-compression/pull/539), not published yet). After `poll_flush`, what `BzEncoder` wrote cannot be read yet |
+| `async-compression` 0.4.56 | `poll_flush` of the `ZstdDecoder` that writes fails if it is called many times without new bytes, as with a slow connection ([there is a fix](https://github.com/Nullus157/async-compression/pull/539), published in 0.4.57). After `poll_flush`, what `BzEncoder` wrote cannot be read yet |
 | `tokio-netem` 0.1.1 | `SlicedWriter` writes and returns `Pending`. The next call returns the earlier count: 3, for a buffer of 1 byte |
 | `async-encrypted-stream` 0.2.1 | `poll_shutdown` loses the last bytes if they were waiting |
 

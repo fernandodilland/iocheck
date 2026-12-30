@@ -6,7 +6,7 @@ use crate::read::{Next, Reading};
 use crate::report::{Problem, Report};
 use crate::task::{Signal, Step};
 use crate::write::Writing;
-use std::pin::Pin;
+use std::pin::{Pin, pin};
 use std::sync::Arc;
 use tokio::io::{AsyncRead, AsyncWrite};
 
@@ -23,7 +23,7 @@ pub(crate) fn check<S: AsyncRead + AsyncWrite>(
             continue;
         }
         let (inner, remote) = connection(&plan, input);
-        let mut stream = Box::pin(make(inner));
+        let mut stream = pin!(make(inner));
         let mut run = Both {
             reading: Reading::new(&plan, remote.clone()),
             writing: Writing::new(&plan, remote.clone()),

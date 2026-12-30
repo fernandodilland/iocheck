@@ -69,7 +69,7 @@ iocheck::pipe(|inner| Encrypt::new(inner, KEY), |inner| Decrypt::new(inner, KEY)
 
 | クレート | 起きること |
 |---|---|
-| `async-compression` 0.4.56 | 書き込み側の `ZstdDecoder` の `poll_flush` は、遅い接続のときのように、新しいバイトがないまま何度も呼ばれると失敗します（[修正](https://github.com/Nullus157/async-compression/pull/539)はありますが、まだ公開されていません）。`poll_flush` の後でも、`BzEncoder` が書いたものはまだ読めません |
+| `async-compression` 0.4.56 | 書き込み側の `ZstdDecoder` の `poll_flush` は、遅い接続のときのように、新しいバイトがないまま何度も呼ばれると失敗します（[修正](https://github.com/Nullus157/async-compression/pull/539)は 0.4.57 で公開されています）。`poll_flush` の後でも、`BzEncoder` が書いたものはまだ読めません |
 | `tokio-netem` 0.1.1 | `SlicedWriter` は、書き込んだのに `Pending` を返します。次の呼び出しは前の数を返します。1 バイトのバッファーに対して 3 です |
 | `async-encrypted-stream` 0.2.1 | 最後のバイトが待機中だと、`poll_shutdown` がそれを失います |
 

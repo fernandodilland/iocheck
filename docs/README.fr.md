@@ -79,7 +79,7 @@ a été confirmé sans ce crate :
 
 | Crate | Ce qui se passe |
 |---|---|
-| `async-compression` 0.4.56 | `poll_flush` du `ZstdDecoder` qui écrit échoue s'il est appelé de nombreuses fois sans nouveaux octets, comme avec une connexion lente ([il y a une correction](https://github.com/Nullus157/async-compression/pull/539), pas encore publiée). Après `poll_flush`, ce que `BzEncoder` a écrit ne peut pas encore être lu |
+| `async-compression` 0.4.56 | `poll_flush` du `ZstdDecoder` qui écrit échoue s'il est appelé de nombreuses fois sans nouveaux octets, comme avec une connexion lente ([il y a une correction](https://github.com/Nullus157/async-compression/pull/539), publiée dans la 0.4.57). Après `poll_flush`, ce que `BzEncoder` a écrit ne peut pas encore être lu |
 | `tokio-netem` 0.1.1 | `SlicedWriter` écrit et renvoie `Pending`. L'appel suivant renvoie le compte précédent : 3, pour un tampon de 1 octet |
 | `async-encrypted-stream` 0.2.1 | `poll_shutdown` perd les derniers octets s'ils étaient en attente |
 

@@ -69,7 +69,7 @@ iocheck::pipe(|inner| Encrypt::new(inner, KEY), |inner| Decrypt::new(inner, KEY)
 
 | Crate | 会发生什么 |
 |---|---|
-| `async-compression` 0.4.56 | 如果在没有新字节的情况下多次调用用于写入的 `ZstdDecoder` 的 `poll_flush`，就会失败，连接很慢时正是这样（[已有修复](https://github.com/Nullus157/async-compression/pull/539)，但还没有发布）。在 `poll_flush` 之后，`BzEncoder` 写入的内容仍然无法读取 |
+| `async-compression` 0.4.56 | 如果在没有新字节的情况下多次调用用于写入的 `ZstdDecoder` 的 `poll_flush`，就会失败，连接很慢时正是这样（[已有修复](https://github.com/Nullus157/async-compression/pull/539)，已在 0.4.57 中发布）。在 `poll_flush` 之后，`BzEncoder` 写入的内容仍然无法读取 |
 | `tokio-netem` 0.1.1 | `SlicedWriter` 写入了数据，却返回 `Pending`。下一次调用返回的是之前的数量：缓冲区只有 1 个字节，却返回 3 |
 | `async-encrypted-stream` 0.2.1 | 如果最后的字节还在等待，`poll_shutdown` 会把它们丢掉 |
 

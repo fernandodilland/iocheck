@@ -6,7 +6,7 @@ use crate::read::{Difference, compare};
 use crate::report::{Kind, Problem, Report};
 use crate::task::{Idle, Signal, Step, call};
 use std::io::{Error, IoSlice, Result as IoResult};
-use std::pin::Pin;
+use std::pin::{Pin, pin};
 use std::sync::Arc;
 use tokio::io::AsyncWrite;
 
@@ -30,7 +30,7 @@ pub(crate) fn check<W: AsyncWrite>(
             return;
         }
         let (inner, remote) = connection(&plan, &[]);
-        let mut writer = Box::pin(make(inner));
+        let mut writer = pin!(make(inner));
         let mut run = Writing::new(&plan, remote);
         run.decode = decode.as_deref_mut().map(|decode| decode as _);
         if let Err(problem) = run.write(writer.as_mut(), input) {
@@ -45,7 +45,7 @@ pub(crate) fn check<W: AsyncWrite>(
 pub(crate) fn collect<W: AsyncWrite>(input: &[u8], make: &mut impl FnMut(Inner) -> W) -> Vec<u8> {
     let plan = Plan::smooth(input.len());
     let (inner, remote) = connection(&plan, &[]);
-    let mut writer = Box::pin(make(inner));
+    let mut writer = pin!(make(inner));
     // Its problems were found before.
     let mut decode = |_: &[u8]| input.to_vec();
     let mut run = Writing::new(&plan, remote);
