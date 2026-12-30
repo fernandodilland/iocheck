@@ -74,14 +74,13 @@ Salen de la documentación de
 
 ## Qué encontró
 
-Se probó con los envoltorios de 13 crates publicadas. Tres no cumplen una regla, y cada caso se confirmó sin
+Se probó con los envoltorios de 12 crates publicadas. Dos no cumplen una regla, y cada caso se confirmó sin
 esta librería:
 
 | Crate | Qué pasa |
 |---|---|
 | `async-compression` 0.4.56 | `poll_flush` del `ZstdDecoder` que escribe falla si se llama muchas veces sin bytes nuevos, como con una conexión lenta ([ya hay un arreglo](https://github.com/Nullus157/async-compression/pull/539), publicado en la 0.4.57). Después de `poll_flush`, lo que escribió `BzEncoder` todavía no se puede leer |
 | `tokio-netem` 0.1.1 | `SlicedWriter` escribe y devuelve `Pending`. La siguiente llamada devuelve la cuenta de antes: 3, para un búfer de 1 byte |
-| `async-encrypted-stream` 0.2.1 | `poll_shutdown` pierde los últimos bytes si estaban en espera |
 
 Las otras fueron `countio`, `peekable`, `tokio-io-timeout`, `async-compat`, `tokio-util`, `hyper-util`,
 `tokio-io-rewind`, `lagswitch`, `hashing-reader` y `async-io-throttling`.

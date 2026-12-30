@@ -74,14 +74,13 @@ Diese Regeln stammen aus der Dokumentation von
 
 ## Was es gefunden hat
 
-Es wurde an den Wrappern von 13 veröffentlichten Crates ausprobiert. Drei davon verletzen eine Regel, und jeder Fall
+Es wurde an den Wrappern von 12 veröffentlichten Crates ausprobiert. Zwei davon verletzen eine Regel, und jeder Fall
 wurde ohne diese Bibliothek bestätigt:
 
 | Crate | Was passiert |
 |---|---|
 | `async-compression` 0.4.56 | `poll_flush` des `ZstdDecoder`, der schreibt, schlägt fehl, wenn es viele Male ohne neue Bytes aufgerufen wird, wie bei einer langsamen Verbindung ([es gibt eine Korrektur](https://github.com/Nullus157/async-compression/pull/539), veröffentlicht in 0.4.57). Nach `poll_flush` lässt sich noch nicht lesen, was `BzEncoder` geschrieben hat |
 | `tokio-netem` 0.1.1 | `SlicedWriter` schreibt und gibt `Pending` zurück. Der nächste Aufruf gibt die Anzahl von vorher zurück: 3, bei einem Puffer von 1 Byte |
-| `async-encrypted-stream` 0.2.1 | `poll_shutdown` verliert die letzten Bytes, wenn sie noch warteten |
 
 Die anderen waren `countio`, `peekable`, `tokio-io-timeout`, `async-compat`, `tokio-util`, `hyper-util`,
 `tokio-io-rewind`, `lagswitch`, `hashing-reader` und `async-io-throttling`.

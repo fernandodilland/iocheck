@@ -74,14 +74,13 @@ d'[`AsyncWrite`](https://docs.rs/tokio/latest/tokio/io/trait.AsyncWrite.html).
 
 ## Ce qu'il a trouvé
 
-Il a été essayé sur les wrappers de 13 crates publiés. Trois d'entre eux enfreignent une règle, et chaque cas
+Il a été essayé sur les wrappers de 12 crates publiés. Deux d'entre eux enfreignent une règle, et chaque cas
 a été confirmé sans ce crate :
 
 | Crate | Ce qui se passe |
 |---|---|
 | `async-compression` 0.4.56 | `poll_flush` du `ZstdDecoder` qui écrit échoue s'il est appelé de nombreuses fois sans nouveaux octets, comme avec une connexion lente ([il y a une correction](https://github.com/Nullus157/async-compression/pull/539), publiée dans la 0.4.57). Après `poll_flush`, ce que `BzEncoder` a écrit ne peut pas encore être lu |
 | `tokio-netem` 0.1.1 | `SlicedWriter` écrit et renvoie `Pending`. L'appel suivant renvoie le compte précédent : 3, pour un tampon de 1 octet |
-| `async-encrypted-stream` 0.2.1 | `poll_shutdown` perd les derniers octets s'ils étaient en attente |
 
 Les autres étaient `countio`, `peekable`, `tokio-io-timeout`, `async-compat`, `tokio-util`, `hyper-util`,
 `tokio-io-rewind`, `lagswitch`, `hashing-reader` et `async-io-throttling`.
