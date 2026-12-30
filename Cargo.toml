@@ -1,0 +1,28 @@
+[package]
+name = "iocheck"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Check in a test that your AsyncRead or AsyncWrite keeps the rules of tokio, with pauses, small pieces and errors"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/iocheck"
+documentation = "https://docs.rs/iocheck"
+readme = "README.md"
+keywords = ["tokio", "asyncread", "asyncwrite", "testing", "waker"]
+categories = ["asynchronous", "development-tools::testing"]
+exclude = [".github/", "docs/"]
+
+[dependencies]
+tokio = { version = "1.40", default-features = false, features = ["rt"] }
+
+[dev-dependencies]
+proptest = "1"
+tokio = { version = "1", features = ["io-util", "rt-multi-thread", "sync"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
